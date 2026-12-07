@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 
+	"github.com/jman2476/lox_engine_go/internal/intmath"
 	imath "github.com/jman2476/lox_engine_go/internal/intmath"
 )
 
@@ -80,5 +81,13 @@ func validateMove(move string, piece Piece, board Board) bool {
 }
 
 func validatePawn(move string, board Board) bool {
+	parsedMove, err := parseMove(move)
+	if err != nil {
+		return false
+	}
+
+	if intmath.Abs(parsedMove.from-parsedMove.to) != 8 {
+		return false
+	}
 	return true
 }
