@@ -38,7 +38,6 @@ func parseMove(move string) (Move, error) {
 		}
 		return mv, err
 	}
-	//bs comment
 
 	to, err := parseSquare(move[2:4])
 	if err != nil {
